@@ -12,6 +12,9 @@ export interface ProjectTicketProps {
     linkText?: string;
     link2?: string;
     linkText2?: string;
+    link3?: string;
+    linkText3?: string;
+    links?: { text: string; url: string }[];
     theme: 'blue' | 'red';
     index: number | string;
     typeLabel?: string;
@@ -31,6 +34,9 @@ export default function ProjectTicket({
     linkText = 'LAUNCH',
     link2,
     linkText2 = 'LAUNCH',
+    link3,
+    linkText3 = 'LAUNCH',
+    links,
     theme,
     index,
     typeLabel = 'Project',
@@ -39,6 +45,15 @@ export default function ProjectTicket({
     demoLabel = 'Demonstrates'
 }: ProjectTicketProps) {
     const paddedIndex = typeof index === 'number' && index < 10 ? `0${index}` : `${index}`;
+
+    const allLinks: { text: string; url: string }[] = [];
+    if (links && links.length > 0) {
+        allLinks.push(...links);
+    } else {
+        if (link) allLinks.push({ text: linkText, url: link });
+        if (link2) allLinks.push({ text: linkText2, url: link2 });
+        if (link3) allLinks.push({ text: linkText3, url: link3 });
+    }
 
     return (
         <div className={`ticket-wrapper ${theme}-theme`}>
@@ -95,18 +110,20 @@ export default function ProjectTicket({
                         <div className="t-barcode"></div>
                         <div className="t-barcode-id">UI-77-9X04-{paddedIndex}</div>
                     </div>
-                    <div className="t-admit" style={{ zIndex: 10, display: 'flex', flexDirection: 'column', gap: '0.5rem', justifyContent: 'center' }}>
-                        {link && (
-                            <a href={link} target="_blank" rel="noreferrer" className="proj-ticket-link">
-                                {linkText}
-                            </a>
-                        )}
-                        {link2 && (
-                            <a href={link2} target="_blank" rel="noreferrer" className="proj-ticket-link">
-                                {linkText2}
-                            </a>
-                        )}
-                        {!link && !link2 && (
+                    <div className="t-admit" style={{ zIndex: 10, display: 'flex', flexDirection: 'column', gap: '0.45rem', justifyContent: 'center', alignItems: 'flex-end' }}>
+                        {allLinks.length > 0 ? (
+                            allLinks.map((item, lIdx) => (
+                                <a
+                                    key={lIdx}
+                                    href={item.url}
+                                    target="_blank"
+                                    rel="noreferrer"
+                                    className="proj-ticket-link"
+                                >
+                                    {item.text}
+                                </a>
+                            ))
+                        ) : (
                             <>
                                 <div className="t-admit-text">Code</div>
                                 <div className="t-admit-num">{paddedIndex}</div>

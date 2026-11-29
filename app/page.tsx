@@ -14,6 +14,36 @@ const SplashCursor = dynamic(() => import('../components/portfolio/SplashCursor'
 
 const projectsData = [
     {
+        title: "LinkUp (Mobile Ad-Hoc Mesh)",
+        subtitle: "RESEARCH & AD-HOC PROTOCOL",
+        typeLabel: "MCA Project",
+        stack: "Python 3.12, NumPy, SciPy, pandas, statsmodels, pytest, Matplotlib, Streamlit, HTML5 Canvas, Vercel Serverless",
+        desc: (
+            <>
+                <span className="block text-[#1e90ff] font-mono text-xs tracking-wider uppercase mb-1">
+                    &ldquo;When the cellular network fails, the crowd becomes the network.&rdquo;
+                </span>
+                Decentralized mobile ad-hoc communication system eliminating cellular dependency in congested venues (festivals, stadiums, emergency zones) via device-to-device radios (BLE / Wi-Fi Direct within ~10m). Formulated the novel <strong>Motion-aware Walker-preferential Spray-and-Wait (MWS)</strong> algorithm prioritizing active walkers as physical data couriers.
+            </>
+        ),
+        features: (
+            <>
+                &bull; <strong>+8.5% Speed Advantage:</strong> 49.5% 2-minute delivery rate in 200-node crowds vs. 41.1% standard Spray-and-Wait (won in 30/30 scenarios) with strict 8-token budget.<br />
+                &bull; <strong>Immediate Motion Superiority:</strong> Proven real-time sensing beats 5-min historical smoothing (77.9% vs. 71.9%, p&lt;0.001).<br />
+                &bull; <strong>Zero-GPS Privacy Architecture:</strong> Operates strictly on anonymous 1-bit step status (walking vs. stationary) with zero location tracking.<br />
+                &bull; <strong>Vectorized Simulator & Academic Rigor:</strong> 1.5-hectare venue, 1s discrete-time loops, 10m spatial discovery; 1,350 confirmatory runs across 30 seeds, 5 Holm-Bonferroni hypotheses & 110 pytest tests (100% pass).
+            </>
+        ),
+        demo: "Discrete-Event Simulation, Network Protocol Engineering, Algorithmic Optimization, Hypothesis Testing, Real-Time HTML5 Canvas Visualizer (LinkUp Explorer)",
+        link: "https://linkup2.vercel.app/",
+        linkText: "LAUNCH DEMO",
+        link2: "/docs/LinkUp_Project_Documentation.pdf",
+        linkText2: "READ DOCUMENTATION",
+        link3: "https://github.com/riyx-01/LinkUp2.0.git",
+        linkText3: "VIEW GITHUB",
+        theme: "blue" as const
+    },
+    {
         title: "Manthan Event Platform",
         subtitle: "LIVE ARCHITECTURE",
         stack: "Next.js, Framer Motion, Agile, Production",

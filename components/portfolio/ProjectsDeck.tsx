@@ -15,6 +15,10 @@ interface ProjectsDeckProps {
         linkText?: string;
         link2?: string;
         linkText2?: string;
+        link3?: string;
+        linkText3?: string;
+        links?: { text: string; url: string }[];
+        typeLabel?: string;
         theme: 'blue' | 'red';
     }[];
 }
@@ -58,6 +62,10 @@ export default function ProjectsDeck({ projects }: ProjectsDeckProps) {
                     linkText={projects[activeIndex].linkText}
                     link2={projects[activeIndex].link2}
                     linkText2={projects[activeIndex].linkText2}
+                    link3={projects[activeIndex].link3}
+                    linkText3={projects[activeIndex].linkText3}
+                    links={projects[activeIndex].links}
+                    typeLabel={projects[activeIndex].typeLabel}
                     theme={projects[activeIndex].theme}
                 />
             </div>
