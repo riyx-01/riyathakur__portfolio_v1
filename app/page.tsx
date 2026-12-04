@@ -14,16 +14,14 @@ const SplashCursor = dynamic(() => import('../components/portfolio/SplashCursor'
 
 const projectsData = [
     {
-        title: "LinkUp Ad-Hoc Network",
-        subtitle: "DECENTRALIZED MANET",
-        stack: "Python, NumPy, SciPy, Streamlit, HTML5 Canvas, Vercel",
-        desc: "Decentralized mobile ad-hoc communication network enabling offline peer-to-peer messaging in crowded venues via BLE and Wi-Fi Direct.",
-        features: "Novel MWS walker-first routing algorithm; +8.5% faster delivery within 2 mins; Zero-GPS 1-bit privacy; Vectorized crowd simulator engine.",
-        demo: "Ad-Hoc MANET Protocols, Discrete Simulation, Algorithmic Optimization",
-        link: "https://linkup2.vercel.app/",
-        linkText: "LAUNCH DEMO",
-        link2: "/docs/LinkUp_Project_Documentation.pdf",
-        linkText2: "DOCUMENTATION",
+        title: "DS Visualizer (DataStruct2.0)",
+        subtitle: "CORE VIZ ENGINE",
+        stack: "React, Three.js, Monaco, WASM",
+        desc: "High-fidelity educational platform for visualizing complex data structures and algorithms in real-time with cinematic effects.",
+        features: "Real-Time Code-to-Viz Monaco integration; 3D BookReader with TTS; WASM secure execution sandbox.",
+        demo: "Advanced UI/UX, Three.js, Algorithm Engineering",
+        link: "https://ds-vis.vercel.app/",
+        linkText: "LAUNCH DEPLOYMENT",
         theme: "blue" as const
     },
     {
@@ -35,6 +33,26 @@ const projectsData = [
         demo: "Leadership, Teamwork, High-pressure production deployment",
         link: "https://bvimitmanthan.vercel.app/",
         linkText: "LAUNCH DEPLOYMENT",
+        theme: "red" as const
+    },
+    {
+        title: "BVIMIT College Website",
+        subtitle: "WEB PORTAL & ADMIN",
+        stack: "Next.js, React, TypeScript, Tailwind CSS, Three.js",
+        desc: "Modern, high-performance web portal and administrative platform for भारती विद्यापीठ (BVIMIT) to streamline student admissions and campus information dissemination.",
+        features: "Multi-tiered admin dashboard; interactive admissions queue; high-performance rendering.",
+        demo: "Next.js Server Components, Relational Database integrations, Advanced UI layouts",
+        theme: "blue" as const
+    },
+    {
+        title: "Toontastic",
+        subtitle: "INTERFACE",
+        stack: "JavaScript, CSS, HTML5, Figma",
+        desc: "Responsive single-page application created for users to seamlessly explore and search cartoon programming metadata.",
+        features: "Search cartoons by name & categories; Asynchronous data fetching & DOM logic; Clean responsive user interface.",
+        demo: "Frontend development skills, User interface design, Async operations",
+        link: "https://youtu.be/dC-n2tn1NYc?si=F7gB_ZNhCU_uousY",
+        linkText: "LAUNCH DEMO",
         theme: "red" as const
     },
     {
@@ -51,65 +69,16 @@ const projectsData = [
         theme: "blue" as const
     },
     {
-        title: "DS Visualizer (DataStruct2.0)",
-        subtitle: "CORE VIZ ENGINE",
-        stack: "React, Three.js, Monaco, WASM",
-        desc: "High-fidelity educational platform for visualizing complex data structures and algorithms in real-time with cinematic effects.",
-        features: "Real-Time Code-to-Viz Monaco integration; 3D BookReader with TTS; WASM secure execution sandbox.",
-        demo: "Advanced UI/UX, Three.js, Algorithm Engineering",
-        link: "https://ds-vis.vercel.app/",
-        linkText: "LAUNCH DEPLOYMENT",
-        theme: "blue" as const
-    },
-    {
-        title: "Satyanetra (Deepfake Detection)",
-        subtitle: "ML / VISION",
-        stack: "Python, TensorFlow, ResNet-50, OpenCV",
-        desc: "Production-ready deep learning pipeline achieving high accuracy in detecting manipulated visual media.",
-        features: "Transfer learning with ResNet-50; Grad-CAM heatmaps; Tensor quantization for latency optimization.",
-        demo: "Machine learning, Computer vision, Containerized web deployments",
-        link: "https://youtu.be/BoMISavqd88",
+        title: "LinkUp Ad-Hoc Network",
+        subtitle: "DECENTRALIZED MANET",
+        stack: "Python, NumPy, SciPy, Streamlit, HTML5 Canvas, Vercel",
+        desc: "Decentralized mobile ad-hoc communication network enabling offline peer-to-peer messaging in crowded venues via BLE and Wi-Fi Direct.",
+        features: "Novel MWS walker-first routing algorithm; +8.5% faster delivery within 2 mins; Zero-GPS 1-bit privacy; Vectorized crowd simulator engine.",
+        demo: "Ad-Hoc MANET Protocols, Discrete Simulation, Algorithmic Optimization",
+        link: "https://linkup2.vercel.app/",
         linkText: "LAUNCH DEMO",
-        theme: "blue" as const
-    },
-    {
-        title: "Breast Cancer CNN",
-        subtitle: "DIAGNOSTICS",
-        stack: "Python, TensorFlow, Keras, Scikit-learn",
-        desc: "End-to-end deep learning solution for automated classification of breast tissue histology images with 88% accuracy.",
-        features: "Medical image preprocessing & augmentation; CNN training; Hyperparameter optimization.",
-        demo: "Deep learning fundamentals, Data preprocessing, Ensemble modeling",
-        theme: "red" as const
-    },
-    {
-        title: "Student Management",
-        subtitle: "ARCHITECTURE",
-        stack: "ASP.NET MVC, C#, SQL Server, Bootstrap",
-        desc: "Enterprise-grade web application facilitating student enrollment, course registration, and academic record management.",
-        features: "Relational DB with stored procedures; Secure authentication & password encryption.",
-        demo: "Backend development, Advanced Database logic, Enterprise Architecture",
-        link: "https://youtu.be/4dxuX1xCP7E?si=EeSeAsrV-eLJu3Uk",
-        linkText: "LAUNCH DEMO",
-        theme: "blue" as const
-    },
-    {
-        title: "Toontastic",
-        subtitle: "INTERFACE",
-        stack: "JavaScript, CSS, HTML5, Figma",
-        desc: "Responsive single-page application created for users to seamlessly explore and search cartoon programming metadata.",
-        features: "Search cartoons by name & categories; Asynchronous data fetching & DOM logic; Clean responsive user interface.",
-        demo: "Frontend development skills, User interface design, Async operations",
-        link: "https://youtu.be/dC-n2tn1NYc?si=F7gB_ZNhCU_uousY",
-        linkText: "LAUNCH DEMO",
-        theme: "red" as const
-    },
-    {
-        title: "BVIMIT College Website",
-        subtitle: "WEB PORTAL & ADMIN",
-        stack: "Next.js, React, TypeScript, Tailwind CSS, Three.js",
-        desc: "Modern, high-performance web portal and administrative platform for भारती विद्यापीठ (BVIMIT) to streamline student admissions and campus information dissemination.",
-        features: "Multi-tiered admin dashboard; interactive admissions queue; high-performance rendering.",
-        demo: "Next.js Server Components, Relational Database integrations, Advanced UI layouts",
+        link2: "/docs/LinkUp_Project_Documentation.pdf",
+        linkText2: "DOCUMENTATION",
         theme: "blue" as const
     },
     {
@@ -130,6 +99,37 @@ const projectsData = [
         desc: "A robust, full-stack Employee Management System designed to streamline HR operations, automated payroll, and financial advance tracking.",
         features: "Automated payroll processing; Advance validation; Auth0 JWT security; Dockerized deployment.",
         demo: "Enterprise Architecture, Decoupled Systems, Database Management",
+        theme: "red" as const
+    },
+    {
+        title: "Student Management",
+        subtitle: "ARCHITECTURE",
+        stack: "ASP.NET MVC, C#, SQL Server, Bootstrap",
+        desc: "Enterprise-grade web application facilitating student enrollment, course registration, and academic record management.",
+        features: "Relational DB with stored procedures; Secure authentication & password encryption.",
+        demo: "Backend development, Advanced Database logic, Enterprise Architecture",
+        link: "https://youtu.be/4dxuX1xCP7E?si=EeSeAsrV-eLJu3Uk",
+        linkText: "LAUNCH DEMO",
+        theme: "blue" as const
+    },
+    {
+        title: "Satyanetra (Deepfake Detection)",
+        subtitle: "ML / VISION",
+        stack: "Python, TensorFlow, ResNet-50, OpenCV",
+        desc: "Production-ready deep learning pipeline achieving high accuracy in detecting manipulated visual media.",
+        features: "Transfer learning with ResNet-50; Grad-CAM heatmaps; Tensor quantization for latency optimization.",
+        demo: "Machine learning, Computer vision, Containerized web deployments",
+        link: "https://youtu.be/BoMISavqd88",
+        linkText: "LAUNCH DEMO",
+        theme: "blue" as const
+    },
+    {
+        title: "Breast Cancer CNN",
+        subtitle: "DIAGNOSTICS",
+        stack: "Python, TensorFlow, Keras, Scikit-learn",
+        desc: "End-to-end deep learning solution for automated classification of breast tissue histology images with 88% accuracy.",
+        features: "Medical image preprocessing & augmentation; CNN training; Hyperparameter optimization.",
+        demo: "Deep learning fundamentals, Data preprocessing, Ensemble modeling",
         theme: "red" as const
     }
 ];
@@ -399,7 +399,7 @@ export default function Home() {
                         Achieve
                     </a>
                     <a href="#contact" className="nav-item" data-index="5">
-                        Contact
+                            Contact
                     </a>
                 </div>
             </nav>

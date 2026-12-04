@@ -34,11 +34,11 @@ export default function ProjectsDeck({ projects }: ProjectsDeckProps) {
                             onClick={() => setActiveIndex(idx)}
                             className={`text-left px-4 py-3 font-mono text-sm transition-all duration-300 border-l-2 ${
                                 activeIndex === idx
-                                    ? `border-${proj.theme === 'blue' ? '[#1e90ff]' : '[#ff2020]'} bg-[#ffffff11] text-white font-bold`
+                                    ? `${proj.theme === 'blue' ? 'border-[#1e90ff]' : 'border-[#ff2020]'} bg-[#ffffff11] text-white font-bold`
                                     : 'border-transparent text-[#888899] hover:bg-[#ffffff05] hover:text-white'
                             }`}
                         >
-                            <span className="opacity-50 mr-2">0{idx + 1}</span> {proj.title}
+                            <span className="opacity-50 mr-2">{String(idx + 1).padStart(2, '0')}</span> {proj.title}
                         </button>
                     ))}
                 </div>
