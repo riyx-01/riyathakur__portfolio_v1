@@ -1,34 +1,33 @@
 'use client';
 
-import React, { useState, useMemo } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
+import React, { useState, useMemo, useEffect } from 'react';
+import dynamic from 'next/dynamic';
+import { motion } from 'framer-motion';
+import {
+  generateCertificateCardArt,
+  getStrapTextureUrl,
+  type CertificateArtInput,
+} from './certificateCardArt';
+
+const Lanyard = dynamic(() => import('./Lanyard'), { ssr: false });
 
 type CredentialGroup =
-  | 'TECH & AI'
   | 'DESIGN & UX'
-  | 'DATA & BI'
+  | 'TECH & AI'
   | 'HACKATHONS'
-  | 'EDUCATION'
-  | 'LEADERSHIP & MORE';
+  | 'DATA & BI'
+  | 'SEMINARS & LEADERSHIP';
 
-interface CredentialItem {
+interface CertificateItem extends CertificateArtInput {
+  id: string;
   group: CredentialGroup;
-  tag: string;
-  name: string;
-  issuer: string;
-  date: string;
-  credentialId?: string;
-  skills?: string;
-  status?: string;
-  expires?: string;
-  link?: string;
   featured?: boolean;
-  accent: 'blue' | 'red';
 }
 
-const CREDENTIALS: CredentialItem[] = [
+const CERTIFICATES: CertificateItem[] = [
   // DESIGN & UX
   {
+    id: 'google-ux',
     group: 'DESIGN & UX',
     tag: 'UX DESIGN',
     name: 'Foundations of User Experience (UX) Design',
@@ -41,6 +40,7 @@ const CREDENTIALS: CredentialItem[] = [
     accent: 'blue',
   },
   {
+    id: 'figma-intro',
     group: 'DESIGN & UX',
     tag: 'UI / PROTOTYPING',
     name: 'Introduction To Figma',
@@ -54,6 +54,7 @@ const CREDENTIALS: CredentialItem[] = [
 
   // TECH & AI
   {
+    id: 'iitk-cloud',
     group: 'TECH & AI',
     tag: 'CLOUD',
     name: 'Cloud Computing',
@@ -65,6 +66,7 @@ const CREDENTIALS: CredentialItem[] = [
     accent: 'blue',
   },
   {
+    id: 'nptel-cn',
     group: 'TECH & AI',
     tag: 'NETWORKING',
     name: 'Computer Networks and Internet Protocol',
@@ -75,6 +77,7 @@ const CREDENTIALS: CredentialItem[] = [
     accent: 'blue',
   },
   {
+    id: 'google-python',
     group: 'TECH & AI',
     tag: 'PYTHON',
     name: 'Crash Course on Python',
@@ -87,6 +90,7 @@ const CREDENTIALS: CredentialItem[] = [
     accent: 'blue',
   },
   {
+    id: 'coursera-genai',
     group: 'TECH & AI',
     tag: 'GEN AI',
     name: 'Introduction to Generative AI',
@@ -97,6 +101,7 @@ const CREDENTIALS: CredentialItem[] = [
     accent: 'blue',
   },
   {
+    id: 'python-ai',
     group: 'TECH & AI',
     tag: 'AI / PYTHON',
     name: 'Python using AI',
@@ -108,6 +113,7 @@ const CREDENTIALS: CredentialItem[] = [
     accent: 'blue',
   },
   {
+    id: 'coursera-linux',
     group: 'TECH & AI',
     tag: 'LINUX',
     name: 'Command Line in Linux',
@@ -118,11 +124,12 @@ const CREDENTIALS: CredentialItem[] = [
     accent: 'blue',
   },
 
-  // HACKATHONS (Unified in the exact same grid)
+  // HACKATHONS
   {
+    id: 'hawk-athon',
     group: 'HACKATHONS',
     tag: 'HACKATHON',
-    name: 'International UAi HAWK-ATHON',
+    name: 'International UAi HAWK-ATHON Certificate',
     issuer: 'HackwithIndia',
     date: 'Mar 2026',
     skills: 'Rapid Prototyping, Team Build',
@@ -131,9 +138,10 @@ const CREDENTIALS: CredentialItem[] = [
     accent: 'red',
   },
   {
+    id: 'ratefluencer-ai',
     group: 'HACKATHONS',
     tag: 'HACKATHON',
-    name: 'National Level AI Hackathon 2026',
+    name: 'National Level AI Hackathon 2026 Certificate',
     issuer: 'RateFluencer',
     date: 'Jun 2026',
     skills: 'AI Engineering, Sprint',
@@ -142,9 +150,10 @@ const CREDENTIALS: CredentialItem[] = [
     accent: 'red',
   },
   {
+    id: 'codorra-2026',
     group: 'HACKATHONS',
     tag: 'HACKATHON',
-    name: 'Codorra Hackathon 2026',
+    name: 'Codorra Hackathon 2026 Certificate',
     issuer: 'Codorra Hackathon',
     date: 'Jun 2026',
     skills: 'Full-Stack Solution',
@@ -154,6 +163,7 @@ const CREDENTIALS: CredentialItem[] = [
 
   // DATA & BI
   {
+    id: 'nasba-dataviz',
     group: 'DATA & BI',
     tag: 'DATA VIZ',
     name: 'Data Visualization: Storytelling',
@@ -163,6 +173,7 @@ const CREDENTIALS: CredentialItem[] = [
     accent: 'blue',
   },
   {
+    id: 'nasba-bigdata',
     group: 'DATA & BI',
     tag: 'BIG DATA',
     name: 'Big Data Analytics with Hadoop & Spark',
@@ -172,6 +183,7 @@ const CREDENTIALS: CredentialItem[] = [
     accent: 'blue',
   },
   {
+    id: 'pmi-excel',
     group: 'DATA & BI',
     tag: 'ANALYTICS',
     name: 'Excel: Data Storytelling',
@@ -181,6 +193,7 @@ const CREDENTIALS: CredentialItem[] = [
     accent: 'blue',
   },
   {
+    id: 'coursera-decisions',
     group: 'DATA & BI',
     tag: 'DATA',
     name: 'Ask Questions to Make Data-Driven Decisions',
@@ -191,6 +204,7 @@ const CREDENTIALS: CredentialItem[] = [
     accent: 'blue',
   },
   {
+    id: 'coursera-data',
     group: 'DATA & BI',
     tag: 'DATA',
     name: 'Foundations: Data, Data, Everywhere',
@@ -201,51 +215,10 @@ const CREDENTIALS: CredentialItem[] = [
     accent: 'blue',
   },
 
-  // EDUCATION
+  // SEMINARS & LEADERSHIP
   {
-    group: 'EDUCATION',
-    tag: 'POSTGRAD',
-    name: 'MCA (Master of Computer Applications)',
-    issuer: 'BVIMIT, Mumbai',
-    date: '2025 – 2027',
-    status: 'PURSUING',
-    skills: 'Software Engineering & IT',
-    accent: 'red',
-  },
-  {
-    group: 'EDUCATION',
-    tag: 'UNDERGRAD',
-    name: 'BSc IT (Honours)',
-    issuer: 'S. K. Somaiya Degree College, SVU, Mumbai',
-    date: '2022 – 2025',
-    status: '9.39 CGPA',
-    skills: 'First-Class Honours',
-    accent: 'blue',
-  },
-  {
-    group: 'EDUCATION',
-    tag: 'HSC (12TH)',
-    name: 'Higher Secondary Certificate',
-    issuer: 'S K Somaiya Vinay Mandir Junior College',
-    date: '2020 – 2022',
-    status: '64%',
-    skills: 'Science Stream',
-    accent: 'blue',
-  },
-  {
-    group: 'EDUCATION',
-    tag: 'SSC (10TH)',
-    name: 'Secondary School Certificate',
-    issuer: 'A.F.A.C. English School',
-    date: '2019 – 2020',
-    status: '88.40%',
-    skills: 'General Curriculum',
-    accent: 'blue',
-  },
-
-  // LEADERSHIP & MORE (Workshops, Seminars, Leadership, Memberships, General)
-  {
-    group: 'LEADERSHIP & MORE',
+    id: 'pmi-leadership',
+    group: 'SEMINARS & LEADERSHIP',
     tag: 'LEADERSHIP',
     name: 'Leadership Styles, Behaviors, and Approaches',
     issuer: 'Project Management Institute',
@@ -254,7 +227,8 @@ const CREDENTIALS: CredentialItem[] = [
     accent: 'red',
   },
   {
-    group: 'LEADERSHIP & MORE',
+    id: 'pmi-events',
+    group: 'SEMINARS & LEADERSHIP',
     tag: 'MANAGEMENT',
     name: 'Event Planning Foundations',
     issuer: 'PMI / NASBA',
@@ -263,7 +237,8 @@ const CREDENTIALS: CredentialItem[] = [
     accent: 'red',
   },
   {
-    group: 'LEADERSHIP & MORE',
+    id: 'google-ads',
+    group: 'SEMINARS & LEADERSHIP',
     tag: 'MARKETING',
     name: 'Google Ads Display Certification',
     issuer: 'Google',
@@ -273,7 +248,8 @@ const CREDENTIALS: CredentialItem[] = [
     accent: 'blue',
   },
   {
-    group: 'LEADERSHIP & MORE',
+    id: 'spring-boot-workshop',
+    group: 'SEMINARS & LEADERSHIP',
     tag: 'WORKSHOP',
     name: 'Spring Boot Application Design Workshop',
     issuer: 'BVIMIT | RBI IT Pvt. Ltd.',
@@ -283,7 +259,8 @@ const CREDENTIALS: CredentialItem[] = [
     accent: 'blue',
   },
   {
-    group: 'LEADERSHIP & MORE',
+    id: 'ai-seminar',
+    group: 'SEMINARS & LEADERSHIP',
     tag: 'SEMINAR',
     name: 'AI Models in Real-World Applications',
     issuer: 'BVIMIT',
@@ -293,16 +270,8 @@ const CREDENTIALS: CredentialItem[] = [
     accent: 'blue',
   },
   {
-    group: 'LEADERSHIP & MORE',
-    tag: 'MEMBERSHIP',
-    name: 'Indian Society for Technical Education (ISTE)',
-    issuer: 'ISTE Student Member',
-    date: 'Dec 2025 – Dec 2027',
-    status: 'ACTIVE',
-    accent: 'red',
-  },
-  {
-    group: 'LEADERSHIP & MORE',
+    id: 'cursa-french',
+    group: 'SEMINARS & LEADERSHIP',
     tag: 'LANGUAGE',
     name: 'Basic French Course For Beginners',
     issuer: 'Cursa',
@@ -312,9 +281,10 @@ const CREDENTIALS: CredentialItem[] = [
     accent: 'blue',
   },
   {
-    group: 'LEADERSHIP & MORE',
+    id: 'ratatype-typing',
+    group: 'SEMINARS & LEADERSHIP',
     tag: 'SKILL',
-    name: 'Typing Speed Certification',
+    name: 'Typing Certificate',
     issuer: 'Ratatype',
     date: 'Jul 2024',
     credentialId: '7340244',
@@ -330,33 +300,65 @@ const FILTER_TABS: { id: FilterTab; label: string }[] = [
   { id: 'TECH & AI', label: 'TECH & AI' },
   { id: 'HACKATHONS', label: 'HACKATHONS' },
   { id: 'DATA & BI', label: 'DATA & BI' },
-  { id: 'EDUCATION', label: 'EDUCATION' },
-  { id: 'LEADERSHIP & MORE', label: 'LEADERSHIP & MORE' },
+  { id: 'SEMINARS & LEADERSHIP', label: 'SEMINARS & LEADERSHIP' },
   { id: 'ALL', label: 'ALL' },
 ];
 
 export default function AchievementsSection() {
   const [filter, setFilter] = useState<FilterTab>('FEATURED');
+  const [selectedId, setSelectedId] = useState<string>(CERTIFICATES[0].id);
+  const [isClient, setIsClient] = useState(false);
+
+  useEffect(() => {
+    setIsClient(true);
+  }, []);
 
   const counts = useMemo(() => {
     const map: Record<FilterTab, number> = {
-      FEATURED: CREDENTIALS.filter(c => c.featured).length,
-      'DESIGN & UX': CREDENTIALS.filter(c => c.group === 'DESIGN & UX').length,
-      'TECH & AI': CREDENTIALS.filter(c => c.group === 'TECH & AI').length,
-      HACKATHONS: CREDENTIALS.filter(c => c.group === 'HACKATHONS').length,
-      'DATA & BI': CREDENTIALS.filter(c => c.group === 'DATA & BI').length,
-      EDUCATION: CREDENTIALS.filter(c => c.group === 'EDUCATION').length,
-      'LEADERSHIP & MORE': CREDENTIALS.filter(c => c.group === 'LEADERSHIP & MORE').length,
-      ALL: CREDENTIALS.length,
+      FEATURED: CERTIFICATES.filter(c => c.featured).length,
+      'DESIGN & UX': CERTIFICATES.filter(c => c.group === 'DESIGN & UX').length,
+      'TECH & AI': CERTIFICATES.filter(c => c.group === 'TECH & AI').length,
+      HACKATHONS: CERTIFICATES.filter(c => c.group === 'HACKATHONS').length,
+      'DATA & BI': CERTIFICATES.filter(c => c.group === 'DATA & BI').length,
+      'SEMINARS & LEADERSHIP': CERTIFICATES.filter(c => c.group === 'SEMINARS & LEADERSHIP').length,
+      ALL: CERTIFICATES.length,
     };
     return map;
   }, []);
 
-  const visibleItems = useMemo(() => {
-    if (filter === 'FEATURED') return CREDENTIALS.filter(c => c.featured);
-    if (filter === 'ALL') return CREDENTIALS;
-    return CREDENTIALS.filter(c => c.group === filter);
+  const visibleCerts = useMemo(() => {
+    if (filter === 'FEATURED') return CERTIFICATES.filter(c => c.featured);
+    if (filter === 'ALL') return CERTIFICATES;
+    return CERTIFICATES.filter(c => c.group === filter);
   }, [filter]);
+
+  useEffect(() => {
+    if (visibleCerts.length > 0 && !visibleCerts.some(c => c.id === selectedId)) {
+      setSelectedId(visibleCerts[0].id);
+    }
+  }, [visibleCerts, selectedId]);
+
+  const activeIndex = Math.max(
+    0,
+    visibleCerts.findIndex(c => c.id === selectedId)
+  );
+  const activeCert = visibleCerts[activeIndex] || CERTIFICATES[0];
+
+  const cardArt = useMemo(() => {
+    if (!isClient) return { frontImage: '', backImage: '' };
+    return generateCertificateCardArt(activeCert);
+  }, [isClient, activeCert]);
+
+  const strapUrl = useMemo(() => {
+    if (!isClient) return '';
+    return getStrapTextureUrl();
+  }, [isClient]);
+
+  const handleStep = (dir: -1 | 1) => {
+    if (visibleCerts.length === 0) return;
+    const nextIdx = (activeIndex + dir + visibleCerts.length) % visibleCerts.length;
+    setSelectedId(visibleCerts[nextIdx].id);
+  };
 
   return (
     <section
@@ -403,26 +405,26 @@ export default function AchievementsSection() {
           </div>
         </div>
 
-        {/* 2. CURATED CREDENTIALS & HACKATHONS (UNIFIED GRID) */}
+        {/* 2. INTERACTIVE 3D LANYARD CERTIFICATES VAULT */}
         <div className="flex flex-col gap-10 mt-8 border-t border-[#ffffff10] pt-24">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
             <header className="flex flex-col gap-2">
               <span className="font-mono text-[#1e90ff] text-sm font-bold tracking-wider">
-                &gt; CREDENTIALS.LOG
+                &gt; CERTIFICATES.VAULT
               </span>
               <h2 className="text-4xl md:text-6xl font-bold uppercase tracking-tight">
-                Certifications &amp; Hackathons
+                Verified Certificates
               </h2>
             </header>
             <p className="font-mono text-xs md:text-sm text-[#888899] tracking-wider uppercase">
               {filter === 'FEATURED'
-                ? `Curated Highlights (${visibleItems.length} of ${CREDENTIALS.length})`
-                : `Showing ${visibleItems.length} ${visibleItems.length === 1 ? 'record' : 'records'}`}
+                ? `Curated Highlights (${visibleCerts.length} of ${CERTIFICATES.length})`
+                : `Showing ${visibleCerts.length} ${visibleCerts.length === 1 ? 'certificate' : 'certificates'}`}
             </p>
           </div>
 
           {/* Filter Tabs */}
-          <div className="flex flex-wrap gap-2.5 font-mono text-xs md:text-sm" role="group" aria-label="Credential filters">
+          <div className="flex flex-wrap gap-2.5 font-mono text-xs md:text-sm" role="group" aria-label="Certificate filters">
             {FILTER_TABS.map(tab => {
               const isActive = filter === tab.id;
               const isHackathonTab = tab.id === 'HACKATHONS';
@@ -451,128 +453,198 @@ export default function AchievementsSection() {
             })}
           </div>
 
-          {/* Unified Responsive Grid — All Credentials & Hackathons Share Identical Structure */}
-          <AnimatePresence mode="wait">
-            <motion.div
-              key={filter}
-              initial={{ opacity: 0, y: 12 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -8 }}
-              transition={{ duration: 0.25 }}
-              className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"
-            >
-              {visibleItems.map((item, idx) => {
-                const isRed = item.accent === 'red';
-                const accentHex = isRed ? '#ff2020' : '#1e90ff';
+          {/* Unified Interactive Lanyard Stage + Curated Selector */}
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
 
-                return (
-                  <div
-                    key={`${item.name}-${idx}`}
-                    className={`group relative flex flex-col justify-between rounded-lg p-6 bg-[#0b0818]/85 backdrop-blur-md border transition-all duration-300 hover:-translate-y-1 ${
-                      isRed
-                        ? 'border-white/10 hover:border-[#ff2020]/60 hover:shadow-[0_12px_30px_-10px_rgba(255,32,32,0.25)]'
-                        : 'border-white/10 hover:border-[#1e90ff]/60 hover:shadow-[0_12px_30px_-10px_rgba(30,144,255,0.25)]'
-                    }`}
+            {/* Left: 3D Physics Lanyard Certificate Stage */}
+            <div className="lg:col-span-7 relative rounded-2xl border border-white/15 bg-[#080713]/90 overflow-hidden flex flex-col min-h-[500px] sm:min-h-[580px] shadow-[0_25px_70px_-15px_rgba(0,0,0,0.85)]">
+              {/* Subtle Ambient Spotlight Behind Lanyard */}
+              <div
+                className="pointer-events-none absolute inset-0 transition-all duration-500"
+                style={{
+                  background:
+                    activeCert.accent === 'red'
+                      ? 'radial-gradient(circle at 50% 48%, rgba(255, 32, 32, 0.16), transparent 65%)'
+                      : 'radial-gradient(circle at 50% 48%, rgba(30, 144, 255, 0.16), transparent 65%)',
+                }}
+              />
+
+              {/* Top Stage Header */}
+              <div className="relative z-10 flex items-center justify-between px-5 pt-4 pb-1 pointer-events-none">
+                <span className="font-mono text-[11px] tracking-[0.2em] text-[#94a3b8] uppercase">
+                  3D CERTIFICATE PASS // {String(activeIndex + 1).padStart(2, '0')} OF {String(visibleCerts.length).padStart(2, '0')}
+                </span>
+                <span
+                  className={`font-mono text-[11px] tracking-widest uppercase px-2.5 py-0.5 rounded-sm border ${
+                    activeCert.accent === 'red'
+                      ? 'text-[#ff2020] border-[#ff2020]/40 bg-[#ff2020]/10'
+                      : 'text-[#1e90ff] border-[#1e90ff]/40 bg-[#1e90ff]/10'
+                  }`}
+                >
+                  {activeCert.tag}
+                </span>
+              </div>
+
+              {/* React Bits 3D Lanyard Component */}
+              <div className="relative flex-1 w-full" style={{ height: '520px' }}>
+                {isClient && cardArt.frontImage && (
+                  <Lanyard
+                    frontImage={cardArt.frontImage}
+                    backImage={cardArt.backImage}
+                    strapImage={strapUrl}
+                    cardColor="#e8eef7"
+                    strapColor="#090712"
+                    orientation="landscape"
+                    finish="matte"
+                    cornerRadius={0.18}
+                    size={0.86}
+                    strapLength={0.18}
+                    strapWidth={0.55}
+                    metal={activeCert.accent === 'red' ? 'graphite' : 'silver'}
+                    gravity={1}
+                    damping={0.5}
+                    elasticity={0.5}
+                    breeze={0.35}
+                    interactive={true}
+                    intro={true}
+                  />
+                )}
+              </div>
+
+              {/* Bottom Controls HUD */}
+              <div className="relative z-10 flex flex-wrap items-center justify-between gap-3 px-5 py-3.5 border-t border-white/10 bg-[#070510]/85 backdrop-blur-md">
+                <div className="flex flex-col min-w-0">
+                  <span className="text-xs sm:text-sm font-bold text-white truncate">
+                    {activeCert.name}
+                  </span>
+                  <span className="font-mono text-[11px] text-[#94a3b8] truncate">
+                    {activeCert.issuer} &middot; {activeCert.date}
+                    {activeCert.credentialId ? ` · ID: ${activeCert.credentialId}` : ''}
+                  </span>
+                </div>
+
+                <div className="flex items-center gap-2 ml-auto">
+                  {activeCert.link && (
+                    <a
+                      href={activeCert.link}
+                      target="_blank"
+                      rel="noreferrer"
+                      className={`font-mono text-xs font-bold tracking-wider px-3 py-1.5 rounded-sm border transition-colors ${
+                        activeCert.accent === 'red'
+                          ? 'border-[#ff2020]/60 text-[#ff2020] hover:bg-[#ff2020] hover:text-black'
+                          : 'border-[#1e90ff]/60 text-[#1e90ff] hover:bg-[#1e90ff] hover:text-black'
+                      }`}
+                    >
+                      VERIFY ↗
+                    </a>
+                  )}
+                  <button
+                    type="button"
+                    onClick={() => handleStep(-1)}
+                    aria-label="Previous certificate"
+                    className="font-mono text-xs px-3 py-1.5 rounded-sm border border-white/15 text-[#cbd5e1] hover:border-white/40 hover:text-white transition-colors"
                   >
-                    {/* Subtle Top Accent Bar */}
-                    <div
-                      className="absolute top-0 left-6 right-6 h-[2px] opacity-40 group-hover:opacity-100 transition-opacity duration-300"
-                      style={{ background: `linear-gradient(90deg, ${accentHex}, transparent)` }}
-                    />
+                    &larr;
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => handleStep(1)}
+                    aria-label="Next certificate"
+                    className="font-mono text-xs px-3 py-1.5 rounded-sm border border-white/15 text-[#cbd5e1] hover:border-white/40 hover:text-white transition-colors"
+                  >
+                    &rarr;
+                  </button>
+                </div>
+              </div>
+            </div>
 
-                    <div>
-                      {/* Meta Row */}
-                      <div className="flex items-center justify-between gap-2 mb-4">
-                        <span
-                          className={`font-mono text-[11px] font-bold tracking-widest uppercase px-2.5 py-1 rounded-sm border ${
-                            isRed
-                              ? 'text-[#ff2020] border-[#ff2020]/40 bg-[#ff2020]/10'
-                              : 'text-[#1e90ff] border-[#1e90ff]/40 bg-[#1e90ff]/10'
-                          }`}
-                        >
-                          {item.tag}
-                        </span>
-                        <span className="font-mono text-xs text-[#64748b]">{item.date}</span>
+            {/* Right: Unified Curated Certificate Selector */}
+            <div className="lg:col-span-5 flex flex-col justify-between gap-4">
+              <div className="flex flex-col gap-3 max-h-[540px] overflow-y-auto pr-1 custom-scrollbar">
+                {visibleCerts.map((cert, idx) => {
+                  const isSelected = cert.id === activeCert.id;
+                  const isRed = cert.accent === 'red';
+                  return (
+                    <button
+                      key={cert.id}
+                      type="button"
+                      onClick={() => setSelectedId(cert.id)}
+                      className={`text-left w-full rounded-xl p-4 border transition-all duration-200 flex flex-col gap-2 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#1e90ff] ${
+                        isSelected
+                          ? isRed
+                            ? 'bg-[#ff2020]/10 border-[#ff2020] shadow-[0_0_20px_rgba(255,32,32,0.18)]'
+                            : 'bg-[#1e90ff]/10 border-[#1e90ff] shadow-[0_0_20px_rgba(30,144,255,0.18)]'
+                          : 'bg-[#0b0818]/70 border-white/10 hover:border-white/25 hover:bg-white/[0.04]'
+                      }`}
+                    >
+                      <div className="flex items-center justify-between gap-2 w-full">
+                        <div className="flex items-center gap-2">
+                          <span className="font-mono text-xs text-[#64748b]">
+                            {String(idx + 1).padStart(2, '0')}
+                          </span>
+                          <span
+                            className={`font-mono text-[10px] font-bold tracking-widest uppercase px-2 py-0.5 rounded-sm border ${
+                              isRed
+                                ? 'text-[#ff2020] border-[#ff2020]/40 bg-[#ff2020]/10'
+                                : 'text-[#1e90ff] border-[#1e90ff]/40 bg-[#1e90ff]/10'
+                            }`}
+                          >
+                            {cert.tag}
+                          </span>
+                        </div>
+                        <span className="font-mono text-xs text-[#64748b]">{cert.date}</span>
                       </div>
 
-                      {/* Title & Issuer */}
-                      <h3 className="text-lg font-bold text-white leading-snug mb-1.5 group-hover:text-white transition-colors">
-                        {item.name}
+                      <h3 className="text-base font-bold text-white leading-snug">
+                        {cert.name}
                       </h3>
-                      <p className="font-mono text-xs text-[#94a3b8] mb-4">
-                        {item.issuer}
-                      </p>
 
-                      {/* Skills / Focus */}
-                      {item.skills && (
-                        <div className="flex flex-wrap gap-1.5 mb-5">
-                          {item.skills.split(',').map((skill, sIdx) => (
-                            <span
-                              key={sIdx}
-                              className="text-[11px] font-mono text-[#cbd5e1] bg-white/5 border border-white/10 px-2 py-0.5 rounded-sm"
-                            >
-                              {skill.trim()}
-                            </span>
-                          ))}
-                        </div>
-                      )}
-                    </div>
+                      <div className="flex items-center justify-between gap-2 w-full text-xs font-mono text-[#94a3b8]">
+                        <span className="truncate">{cert.issuer}</span>
+                        {isSelected && (
+                          <span className={isRed ? 'text-[#ff2020]' : 'text-[#1e90ff]'}>
+                            ACTIVE ●
+                          </span>
+                        )}
+                      </div>
+                    </button>
+                  );
+                })}
+              </div>
 
-                    {/* Footer Bar */}
-                    <div className="mt-auto pt-4 border-t border-white/10 flex items-center justify-between gap-3">
-                      <span className="font-mono text-[11px] text-[#64748b] truncate">
-                        {item.status
-                          ? item.status
-                          : item.credentialId
-                            ? `ID: ${item.credentialId}`
-                            : item.expires
-                              ? `EXP: ${item.expires}`
-                              : 'VERIFIED'}
-                      </span>
-
-                      {item.link ? (
-                        <a
-                          href={item.link}
-                          target="_blank"
-                          rel="noreferrer"
-                          className={`font-mono text-xs font-bold tracking-wider px-3 py-1.5 rounded-sm border transition-all duration-200 shrink-0 ${
-                            isRed
-                              ? 'border-[#ff2020]/60 text-[#ff2020] hover:bg-[#ff2020] hover:text-black'
-                              : 'border-[#1e90ff]/60 text-[#1e90ff] hover:bg-[#1e90ff] hover:text-black'
-                          }`}
-                        >
-                          VERIFY ↗
-                        </a>
-                      ) : (
-                        <span
-                          className={`font-mono text-[11px] tracking-wider uppercase ${
-                            isRed ? 'text-[#ff2020]/70' : 'text-[#1e90ff]/70'
-                          }`}
-                        >
-                          ✓ RECORDED
-                        </span>
-                      )}
-                    </div>
-                  </div>
-                );
-              })}
-            </motion.div>
-          </AnimatePresence>
-
-          {/* Subtle Archive Expansion Prompt on Curated View */}
-          {filter === 'FEATURED' && (
-            <div className="flex flex-col sm:flex-row items-center justify-between gap-4 pt-4 border-t border-white/5">
-              <p className="font-mono text-xs text-[#64748b]">
-                Showing top curated credentials across UX, Engineering, and Hackathons to keep the view focused.
-              </p>
-              <button
-                onClick={() => setFilter('ALL')}
-                className="font-mono text-xs tracking-widest uppercase px-4 py-2 border border-white/15 text-[#cbd5e1] hover:border-[#1e90ff] hover:text-[#1e90ff] transition-colors rounded-sm shrink-0"
-              >
-                VIEW FULL ARCHIVE ({CREDENTIALS.length}) &rarr;
-              </button>
+              {/* Footer Curation Prompt */}
+              <div className="pt-3 border-t border-white/10 flex items-center justify-between gap-3">
+                {filter === 'FEATURED' ? (
+                  <>
+                    <span className="font-mono text-xs text-[#64748b]">
+                      Curated highlights selected for clarity
+                    </span>
+                    <button
+                      type="button"
+                      onClick={() => setFilter('ALL')}
+                      className="font-mono text-xs tracking-wider uppercase px-3.5 py-2 border border-white/15 text-[#cbd5e1] hover:border-[#1e90ff] hover:text-[#1e90ff] transition-colors rounded-sm shrink-0"
+                    >
+                      VIEW ALL ({CERTIFICATES.length}) &rarr;
+                    </button>
+                  </>
+                ) : (
+                  <>
+                    <span className="font-mono text-xs text-[#64748b]">
+                      Select any certificate to inspect in 3D
+                    </span>
+                    <button
+                      type="button"
+                      onClick={() => setFilter('FEATURED')}
+                      className="font-mono text-xs tracking-wider uppercase px-3.5 py-2 border border-white/15 text-[#cbd5e1] hover:border-[#1e90ff] hover:text-[#1e90ff] transition-colors rounded-sm shrink-0"
+                    >
+                      BACK TO FEATURED
+                    </button>
+                  </>
+                )}
+              </div>
             </div>
-          )}
+
+          </div>
         </div>
 
       </div>

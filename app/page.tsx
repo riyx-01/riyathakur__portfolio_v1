@@ -14,17 +14,6 @@ const SplashCursor = dynamic(() => import('../components/portfolio/SplashCursor'
 
 const projectsData = [
     {
-        title: "DS Visualizer (DataStruct2.0)",
-        subtitle: "CORE VIZ ENGINE",
-        stack: "React, Three.js, Monaco, WASM",
-        desc: "High-fidelity educational platform for visualizing complex data structures and algorithms in real-time with cinematic effects.",
-        features: "Real-Time Code-to-Viz Monaco integration; 3D BookReader with TTS; WASM secure execution sandbox.",
-        demo: "Advanced UI/UX, Three.js, Algorithm Engineering",
-        link: "https://ds-vis.vercel.app/",
-        linkText: "LAUNCH DEPLOYMENT",
-        theme: "blue" as const
-    },
-    {
         title: "Manthan Event Platform",
         subtitle: "LIVE ARCHITECTURE",
         stack: "Next.js, Framer Motion, Agile, Production",
@@ -34,6 +23,17 @@ const projectsData = [
         link: "https://bvimitmanthan.vercel.app/",
         linkText: "LAUNCH DEPLOYMENT",
         theme: "red" as const
+    },
+    {
+        title: "DS Visualizer (DataStruct2.0)",
+        subtitle: "CORE VIZ ENGINE",
+        stack: "React, Three.js, Monaco, WASM",
+        desc: "High-fidelity educational platform for visualizing complex data structures and algorithms in real-time with cinematic effects.",
+        features: "Real-Time Code-to-Viz Monaco integration; 3D BookReader with TTS; WASM secure execution sandbox.",
+        demo: "Advanced UI/UX, Three.js, Algorithm Engineering",
+        link: "https://ds-vis.vercel.app/",
+        linkText: "LAUNCH DEPLOYMENT",
+        theme: "blue" as const
     },
     {
         title: "BVIMIT College Website",
