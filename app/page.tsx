@@ -25,6 +25,28 @@ const projectsData = [
         theme: "red" as const
     },
     {
+        title: "ARYA — Fashion E-Commerce UI",
+        subtitle: "FIGMA / MOBILE UI/UX",
+        stack: "Figma, Design System, Prototyping, Mobile UI",
+        desc: "Minimalist, editorial-style fashion e-commerce mobile app designed around bold typography, a monochrome-and-blush palette, and image-led shopping.",
+        features: "Full onboarding-to-checkout flow; Category & tag search; 2-column apparel & accessories grids; Accordion filters & dual light/dark theme pairing.",
+        demo: "UI/UX Design, Design Systems, Editorial Visual Hierarchy, Mobile Prototyping",
+        link: "https://www.figma.com/design/lQRMKX8Lh7G4SkKtlrp9Q7/ARYA?node-id=0-1&t=3n0seJ0EjmUPtNp7-1",
+        linkText: "LAUNCH DEPLOYMENT",
+        theme: "blue" as const
+    },
+    {
+        title: "Music — Streaming App UI",
+        subtitle: "FIGMA / UI STUDY",
+        stack: "Figma, Mobile UI, Design Systems, Prototyping",
+        desc: "Content-first mobile music streaming UI study inspired by Apple Music, pairing clean light layouts and a bold red accent with an adaptive gradient Now Playing experience.",
+        features: "Listen Now, Browse, Radio, Library & Search flows; Purple gradient Now Playing screen with synced lyrics view, Playing Next queue & docked mini-player.",
+        demo: "Visual Hierarchy, Content-First UI Design, Media Player Flows, Interactive Prototyping",
+        link: "https://www.figma.com/design/NutA6ebajCd0YSPPvQfmVZ/Music?node-id=0-1&t=dcvlYp6gGT56ARru-1",
+        linkText: "LAUNCH DEPLOYMENT",
+        theme: "red" as const
+    },
+    {
         title: "DS Visualizer (DataStruct2.0)",
         subtitle: "CORE VIZ ENGINE",
         stack: "React, Three.js, Monaco, WASM",
