@@ -308,9 +308,27 @@ export default function AchievementsSection() {
   const [filter, setFilter] = useState<FilterTab>('FEATURED');
   const [selectedId, setSelectedId] = useState<string>(CERTIFICATES[0].id);
   const [isClient, setIsClient] = useState(false);
+  const [shouldLoadLanyard, setShouldLoadLanyard] = useState(false);
+  const lanyardStageRef = React.useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     setIsClient(true);
+  }, []);
+
+  useEffect(() => {
+    const el = lanyardStageRef.current;
+    if (!el) return;
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setShouldLoadLanyard(true);
+          observer.disconnect();
+        }
+      },
+      { rootMargin: '450px' }
+    );
+    observer.observe(el);
+    return () => observer.disconnect();
   }, []);
 
   const counts = useMemo(() => {
@@ -457,7 +475,7 @@ export default function AchievementsSection() {
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
 
             {/* Left: 3D Physics Lanyard Certificate Stage */}
-            <div className="lg:col-span-7 relative rounded-2xl border border-white/15 bg-[#080713]/90 overflow-hidden flex flex-col min-h-[500px] sm:min-h-[580px] shadow-[0_25px_70px_-15px_rgba(0,0,0,0.85)]">
+            <div ref={lanyardStageRef} className="lg:col-span-7 relative rounded-2xl border border-white/15 bg-[#080713]/95 overflow-hidden flex flex-col min-h-[500px] sm:min-h-[580px] shadow-[0_25px_70px_-15px_rgba(0,0,0,0.85)]">
               {/* Subtle Ambient Spotlight Behind Lanyard */}
               <div
                 className="pointer-events-none absolute inset-0 transition-all duration-500"
@@ -485,9 +503,9 @@ export default function AchievementsSection() {
                 </span>
               </div>
 
-              {/* React Bits 3D Lanyard Component */}
+              {/* React Bits 3D Lanyard Component (Lazy-mounted near viewport) */}
               <div className="relative flex-1 w-full" style={{ height: '520px' }}>
-                {isClient && cardArt.frontImage && (
+                {isClient && shouldLoadLanyard && cardArt.frontImage ? (
                   <Lanyard
                     frontImage={cardArt.frontImage}
                     backImage={cardArt.backImage}
@@ -504,15 +522,25 @@ export default function AchievementsSection() {
                     gravity={1}
                     damping={0.5}
                     elasticity={0.5}
-                    breeze={0.35}
+                    breeze={0.25}
                     interactive={true}
                     intro={true}
                   />
+                ) : (
+                  <div className="w-full h-full flex items-center justify-center p-6">
+                    <div className="w-full max-w-md rounded-xl border border-white/10 bg-[#0d1020] p-6 text-center space-y-2">
+                      <span className="font-mono text-[11px] text-[#1e90ff] tracking-widest uppercase">
+                        {activeCert.tag}
+                      </span>
+                      <p className="text-lg font-bold text-white">{activeCert.name}</p>
+                      <p className="font-mono text-xs text-[#94a3b8]">{activeCert.issuer} &middot; {activeCert.date}</p>
+                    </div>
+                  </div>
                 )}
               </div>
 
               {/* Bottom Controls HUD */}
-              <div className="relative z-10 flex flex-wrap items-center justify-between gap-3 px-5 py-3.5 border-t border-white/10 bg-[#070510]/85 backdrop-blur-md">
+              <div className="relative z-10 flex flex-wrap items-center justify-between gap-3 px-5 py-3.5 border-t border-white/10 bg-[#070510]/95">
                 <div className="flex flex-col min-w-0">
                   <span className="text-xs sm:text-sm font-bold text-white truncate">
                     {activeCert.name}

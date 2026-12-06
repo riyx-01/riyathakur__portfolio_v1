@@ -45,11 +45,16 @@ function SplashCursor({
   useEffect(() => {
     const canvas = canvasRef.current;
     if (!canvas) return;
-    
-    // Optimize on mobile devices for performance
+
+    // Skip full-screen Navier-Stokes fluid solver on touch/mobile or reduced-motion devices
+    const isCoarsePointer = window.matchMedia?.('(pointer: coarse)').matches ?? false;
+    const prefersReducedMotion = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false;
     const isMobile = window.innerWidth < 768;
-    const activeSimRes = isMobile ? 32 : (SIM_RESOLUTION > 64 ? 64 : SIM_RESOLUTION);
-    const activeDyeRes = isMobile ? 256 : (DYE_RESOLUTION > 512 ? 512 : DYE_RESOLUTION);
+    if (isMobile || isCoarsePointer || prefersReducedMotion) return;
+
+    const activeSimRes = SIM_RESOLUTION > 64 ? 64 : SIM_RESOLUTION;
+    const activeDyeRes = DYE_RESOLUTION > 512 ? 512 : DYE_RESOLUTION;
+    const activePressureIterations = Math.min(PRESSURE_ITERATIONS, 10);
 
     let isActive = true;
 
@@ -73,7 +78,7 @@ function SplashCursor({
       DENSITY_DISSIPATION,
       VELOCITY_DISSIPATION,
       PRESSURE,
-      PRESSURE_ITERATIONS,
+      PRESSURE_ITERATIONS: activePressureIterations,
       CURL,
       SPLAT_RADIUS,
       SPLAT_FORCE,
@@ -723,10 +728,31 @@ function SplashCursor({
     updateKeywords();
     initFramebuffers();
     let lastUpdateTime = Date.now();
+    let lastActivityTime = Date.now();
     let colorUpdateTimer = 0.0;
+    const IDLE_SLEEP_MS = 2200;
+
+    function wakeLoop() {
+      lastActivityTime = Date.now();
+      if (!isActive || document.hidden) return;
+      if (animationFrameId.current == null) {
+        lastUpdateTime = Date.now();
+        animationFrameId.current = requestAnimationFrame(updateFrame);
+      }
+    }
 
     function updateFrame() {
-      if (!isActive) return;
+      if (!isActive || document.hidden) {
+        animationFrameId.current = null;
+        return;
+      }
+      if (Date.now() - lastActivityTime > IDLE_SLEEP_MS && !pointers.some(p => p.down)) {
+        gl.bindFramebuffer(gl.FRAMEBUFFER, null);
+        gl.clearColor(0.0, 0.0, 0.0, 0.0);
+        gl.clear(gl.COLOR_BUFFER_BIT);
+        animationFrameId.current = null;
+        return;
+      }
       const dt = calcDeltaTime();
       if (resizeCanvas()) initFramebuffers();
       updateColors(dt);
@@ -976,7 +1002,8 @@ function SplashCursor({
     }
 
     function scaleByPixelRatio(val: number) {
-      return Math.round(val * window.devicePixelRatio);
+      const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+      return Math.round(val * dpr);
     }
 
     function getResolution(r: number) {
@@ -998,14 +1025,16 @@ function SplashCursor({
         pointers.push(pointer);
       }
       updatePointerDownData(pointer, -1, posX, posY);
+      wakeLoop();
     };
 
     const handleMouseMove = (e: MouseEvent) => {
-      let posX = scaleByPixelRatio(e.clientX);
-      let posY = scaleByPixelRatio(e.clientY);
       let pointer = pointers[0];
       if (pointer && pointer.down) {
+        let posX = scaleByPixelRatio(e.clientX);
+        let posY = scaleByPixelRatio(e.clientY);
         updatePointerMoveData(pointer, posX, posY, pointer.color);
+        wakeLoop();
       }
     };
 
@@ -1015,54 +1044,25 @@ function SplashCursor({
       }
     };
 
-    const handleTouchStart = (e: TouchEvent) => {
-      const touches = e.targetTouches;
-      while (touches.length >= pointers.length) pointers.push(new (PointerPrototype as any)());
-      for (let i = 0; i < touches.length; i++) {
-        let posX = scaleByPixelRatio(touches[i].clientX);
-        let posY = scaleByPixelRatio(touches[i].clientY);
-        updatePointerDownData(pointers[i], touches[i].identifier, posX, posY);
-      }
-    };
-
-    const handleTouchMove = (e: TouchEvent) => {
-      const touches = e.targetTouches;
-      for (let i = 0; i < touches.length; i++) {
-        let pointer = pointers[i];
-        if (!pointer || !pointer.down) continue;
-        let posX = scaleByPixelRatio(touches[i].clientX);
-        let posY = scaleByPixelRatio(touches[i].clientY);
-        updatePointerMoveData(pointer, posX, posY, pointer.color);
-      }
-    };
-
-    const handleTouchEnd = (e: TouchEvent) => {
-      const touches = e.changedTouches;
-      for (let i = 0; i < touches.length; i++) {
-        let pointer = pointers.find(p => p.id === touches[i].identifier);
-        if (pointer == null) continue;
-        updatePointerUpData(pointer);
+    const handleVisibilityChange = () => {
+      if (document.hidden && animationFrameId.current != null) {
+        cancelAnimationFrame(animationFrameId.current);
+        animationFrameId.current = null;
       }
     };
 
     window.addEventListener('mousedown', handleMouseDown);
-    window.addEventListener('mousemove', handleMouseMove);
+    window.addEventListener('mousemove', handleMouseMove, { passive: true });
     window.addEventListener('mouseup', handleMouseUp);
-    window.addEventListener('touchstart', handleTouchStart, { passive: true });
-    window.addEventListener('touchmove', handleTouchMove, { passive: true });
-    window.addEventListener('touchend', handleTouchEnd, { passive: true });
-
-    updateFrame();
+    document.addEventListener('visibilitychange', handleVisibilityChange);
 
     return () => {
       isActive = false;
-      if (animationFrameId.current) cancelAnimationFrame(animationFrameId.current);
+      if (animationFrameId.current != null) cancelAnimationFrame(animationFrameId.current);
       window.removeEventListener('mousedown', handleMouseDown);
       window.removeEventListener('mousemove', handleMouseMove);
       window.removeEventListener('mouseup', handleMouseUp);
-      window.removeEventListener('touchstart', handleTouchStart);
-      window.removeEventListener('touchmove', handleTouchMove);
-      window.removeEventListener('touchend', handleTouchEnd);
+      document.removeEventListener('visibilitychange', handleVisibilityChange);
     };
   }, [
     SIM_RESOLUTION,

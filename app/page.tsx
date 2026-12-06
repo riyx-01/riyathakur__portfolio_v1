@@ -1,9 +1,8 @@
 'use client';
 
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import AchievementsSection from '../components/portfolio/AchievementsSection';
 import ProjectsDeck from '../components/portfolio/ProjectsDeck';
-import ProjectTicket from '../components/portfolio/ProjectTicket';
 import SkillsSection from '../components/portfolio/SkillsSection';
 import ContactFlipCard from '../components/portfolio/ContactFlipCard';
 import TechAuroraBg from '../components/portfolio/TechAuroraBg';
@@ -11,6 +10,45 @@ import Preloader from '../components/portfolio/Preloader';
 import dynamic from 'next/dynamic';
 
 const SplashCursor = dynamic(() => import('../components/portfolio/SplashCursor'), { ssr: false });
+
+function ViewportVideo({ src, className }: { src: string; className: string }) {
+    const videoRef = useRef<HTMLVideoElement>(null);
+    const [shouldLoad, setShouldLoad] = useState(false);
+
+    useEffect(() => {
+        const video = videoRef.current;
+        if (!video) return;
+        const reduced = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+        if (reduced) return;
+
+        const observer = new IntersectionObserver(
+            ([entry]) => {
+                if (entry.isIntersecting) {
+                    setShouldLoad(true);
+                    video.play().catch(() => {});
+                } else {
+                    video.pause();
+                }
+            },
+            { rootMargin: '200px' }
+        );
+        observer.observe(video);
+        return () => observer.disconnect();
+    }, []);
+
+    return (
+        <video
+            ref={videoRef}
+            className={className}
+            loop
+            muted
+            playsInline
+            preload={shouldLoad ? 'metadata' : 'none'}
+        >
+            {shouldLoad && <source src={src} type="video/mp4" />}
+        </video>
+    );
+}
 
 const projectsData = [
     {
@@ -157,23 +195,20 @@ const projectsData = [
 ];
 
 export default function Home() {
-    const [isMobile, setIsMobile] = useState(false);
-    const [isMounted, setIsMounted] = useState(false);
+    const [enableCursor, setEnableCursor] = useState(false);
 
     useEffect(() => {
-        setIsMounted(true);
-        const checkMobile = () => setIsMobile(window.innerWidth < 768);
-        checkMobile();
-        window.addEventListener('resize', checkMobile);
+        // Defer WebGL cursor initialization until after initial paint
+        const timer = window.setTimeout(() => setEnableCursor(true), 750);
 
         // 1. Gooey Nav Logic
         const navItems = document.querySelectorAll('.nav-item');
         const navBlob = document.getElementById('nav-blob');
 
         function updateNavBlob(activeItem: Element) {
-            if (!activeItem || !navBlob) return;
+            if (!activeItem || !navBlob || !activeItem.parentElement) return;
             const itemRect = activeItem.getBoundingClientRect();
-            const containerRect = activeItem.parentElement!.getBoundingClientRect();
+            const containerRect = activeItem.parentElement.getBoundingClientRect();
 
             const leftOffset = itemRect.left - containerRect.left;
             const width = itemRect.width;
@@ -185,81 +220,52 @@ export default function Home() {
         const initialActive = document.querySelector('.nav-item.active');
         if (initialActive) updateNavBlob(initialActive);
 
-        navItems.forEach(item => {
-            item.addEventListener('click', () => {
-                navItems.forEach(nav => nav.classList.remove('active'));
-                item.classList.add('active');
-                updateNavBlob(item);
-            });
-        });
+        const handleNavClick = (e: Event) => {
+            const item = e.currentTarget as Element;
+            navItems.forEach(nav => nav.classList.remove('active'));
+            item.classList.add('active');
+            updateNavBlob(item);
+        };
+        navItems.forEach(item => item.addEventListener('click', handleNavClick));
 
         const sections = document.querySelectorAll('.section, #achievements');
-        const observerOptions = { root: null, rootMargin: '-50% 0px -50% 0px', threshold: 0 };
-        const sectionObserver = new IntersectionObserver((entries) => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    const id = entry.target.getAttribute('id');
-                    const activeNav = document.querySelector(`.nav-item[href="#${id}"]`);
-                    if (activeNav) {
-                        navItems.forEach(nav => nav.classList.remove('active'));
-                        activeNav.classList.add('active');
-                        updateNavBlob(activeNav);
+        const sectionObserver = new IntersectionObserver(
+            (entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        const id = entry.target.getAttribute('id');
+                        const activeNav = document.querySelector(`.nav-item[href="#${id}"]`);
+                        if (activeNav) {
+                            navItems.forEach(nav => nav.classList.remove('active'));
+                            activeNav.classList.add('active');
+                            updateNavBlob(activeNav);
+                        }
                     }
-                }
-            });
-        }, observerOptions);
+                });
+            },
+            { root: null, rootMargin: '-50% 0px -50% 0px', threshold: 0 }
+        );
         sections.forEach(sec => sectionObserver.observe(sec));
 
-        // 2. Projects Deck Drag/Wheel Scroll
-        const deckWrapper = document.querySelector('.projects-deck-wrapper') as HTMLElement;
-        if (deckWrapper) {
-            let isDown = false;
-            let startX: number;
-            let scrollLeft: number;
-
-            deckWrapper.addEventListener('mousedown', (e) => {
-                isDown = true;
-                startX = e.pageX - deckWrapper.offsetLeft;
-                scrollLeft = deckWrapper.scrollLeft;
-            });
-            deckWrapper.addEventListener('mouseleave', () => { isDown = false; });
-            deckWrapper.addEventListener('mouseup', () => { isDown = false; });
-            deckWrapper.addEventListener('mousemove', (e) => {
-                if (!isDown) return;
-                e.preventDefault();
-                const x = e.pageX - deckWrapper.offsetLeft;
-                const walk = (x - startX) * 2;
-                deckWrapper.scrollLeft = scrollLeft - walk;
-            });
-            deckWrapper.addEventListener('wheel', (e) => {
-                if (e.deltaY !== 0) {
-                    e.preventDefault();
-                    deckWrapper.scrollLeft += e.deltaY;
-                }
-            }, { passive: false });
-        }
-
-        // 3. Magic Rings Cursor Effect (Removed in favor of SplashCursor)
-
-        return () => window.removeEventListener('resize', checkMobile);
+        return () => {
+            window.clearTimeout(timer);
+            navItems.forEach(item => item.removeEventListener('click', handleNavClick));
+            sectionObserver.disconnect();
+        };
     }, []);
 
     return (
         <>
             <Preloader />
             <div className="scanline"></div>
-            <SplashCursor />
+            {enableCursor && <SplashCursor />}
 
 
             <div className="scroll-container">
                 {/* 1. HERO / HEADER SECTION */}
                 <section id="hero" className="section hero-section">
                     <div className="hero-bg-wrapper">
-                        {isMounted && (
-                            <video className="hero-bg-video" autoPlay loop muted playsInline>
-                                <source src="/videos/open.mp4" type="video/mp4" />
-                            </video>
-                        )}
+                        <ViewportVideo src="/videos/open.mp4" className="hero-bg-video" />
                         <div className="hero-overlay"></div>
                     </div>
                     <div className="container hero-content flex flex-col md:block items-center md:items-start text-center md:text-left">
@@ -284,11 +290,7 @@ export default function Home() {
                 {/* 2. ABOUT / PERSPECTIVE SECTION */}
                 <section id="about" className="section about-section">
                     <div className="about-bg-wrapper">
-                        {isMounted && (
-                            <video className="about-bg-video" autoPlay loop muted playsInline>
-                                <source src="/videos/type.mp4" type="video/mp4" />
-                            </video>
-                        )}
+                        <ViewportVideo src="/videos/type.mp4" className="about-bg-video" />
                     </div>
                     <div className="container">
                         <div className="section-header">
@@ -334,14 +336,13 @@ export default function Home() {
 
                 {/* 4. PROJECTS INTERFACE */}
                 <section id="projects" className="section relative projects-section overflow-hidden">
-                    <div className="hero-bg-wrapper absolute inset-0 z-0">
-                        {isMounted && (
-                            <video className="hero-bg-video w-full h-full object-cover opacity-30" autoPlay loop muted playsInline>
-                                <source src="/videos/type.mp4" type="video/mp4" />
-                            </video>
-                        )}
-                        <div className="hero-overlay absolute inset-0 bg-[#0a0510]/80"></div>
-                    </div>
+                    <div
+                        className="hero-bg-wrapper absolute inset-0 z-0 pointer-events-none"
+                        style={{
+                            background:
+                                'radial-gradient(circle at 20% 20%, rgba(30, 144, 255, 0.12), transparent 45%), radial-gradient(circle at 80% 80%, rgba(255, 32, 32, 0.1), transparent 45%), #0a0510',
+                        }}
+                    />
                     <div className="container relative z-10">
                         <div className="section-header">
                             <span className="subtitle">By Riya Thakur</span>
@@ -358,7 +359,7 @@ export default function Home() {
                 {/* 6. CONTACT & LINKS */}
                 <section id="contact" className="section relative contact-section min-h-screen flex flex-col justify-center overflow-hidden" style={{ background: '#0a0510' }}>
                     <TechAuroraBg />
-                    <div className="container relative z-10 terminal-footer mt-12 mb-24">
+                    <div className="container relative z-10 my-8 sm:my-12 px-0 sm:px-4">
                         <div className="flex justify-center items-center w-full">
                             <ContactFlipCard />
                         </div>
@@ -383,26 +384,12 @@ export default function Home() {
                                 </a>
                             </div>
                         </div>
-                        <div className="mt-8 text-center border-t border-[#ff2020]/10 pt-4">
-                            <p className="text-[#475569] font-mono text-xs tracking-widest">
-                                DESIGNED & ENGINEERED WITH <span>♥</span> IN MUMBAI
-                            </p>
-                        </div>
                     </div>
                 </footer>
             </div>
 
-            {/* Navigation Bar: Custom interactive GooeyNav */}
+            {/* Navigation Bar */}
             <nav className="gooey-nav">
-                <svg xmlns="http://www.w3.org/2000/svg" version="1.1" style={{ display: 'none' }}>
-                    <defs>
-                        <filter id="gooey">
-                            <feGaussianBlur in="SourceGraphic" stdDeviation="6" result="blur" />
-                            <feColorMatrix in="blur" type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 20 -9" result="gooey" />
-                            <feComposite in="SourceGraphic" in2="gooey" operator="atop" />
-                        </filter>
-                    </defs>
-                </svg>
                 <div className="nav-container">
                     <div className="nav-blob" id="nav-blob"></div>
                     <a href="#hero" className="nav-item active" data-index="0">

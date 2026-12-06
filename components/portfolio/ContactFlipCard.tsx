@@ -6,7 +6,7 @@ import './FlipCard.css';
 const EMAIL = 'riyathakur155555@gmail.com';
 const GITHUB_URL = 'https://github.com/riyx-01';
 const LINKEDIN_URL = 'https://www.linkedin.com/in/riyathakur01';
-const RESUME_URL = 'https://drive.google.com/file/d/1x9zK4yhTtD9LZJ_vbkFlNRk6nsxOzfzP/view?usp=sharing';
+const RESUME_URL = 'https://drive.google.com/file/d/16WHl4tnr6Yi4Q52Bme9q7u2vIYiOxx9x/view?usp=sharing';
 
 export default function ContactFlipCard() {
     const [isFlipped, setIsFlipped] = useState(false);
@@ -60,7 +60,7 @@ export default function ContactFlipCard() {
                         <div className="relative z-10 flex items-start justify-between">
                             {/* Precision Vector EMV Chip */}
                             <svg
-                                className="w-10 h-8 sm:w-11 sm:h-9"
+                                className="w-9 h-7 sm:w-11 sm:h-9"
                                 viewBox="0 0 48 36"
                                 fill="none"
                                 aria-hidden="true"
@@ -99,11 +99,11 @@ export default function ContactFlipCard() {
                         </div>
 
                         {/* Middle Row: Embossed Access Number & Role */}
-                        <div className="relative z-10 my-auto pt-2">
-                            <p className="font-mono text-base sm:text-lg md:text-xl font-bold tracking-[0.22em] text-white drop-shadow-sm">
+                        <div className="relative z-10 my-auto pt-1 sm:pt-2">
+                            <p className="font-mono text-[13px] sm:text-lg md:text-xl font-bold tracking-[0.12em] sm:tracking-[0.22em] text-white drop-shadow-sm whitespace-nowrap">
                                 RIYX &nbsp;2025 &nbsp;2027 &nbsp;MCA1
                             </p>
-                            <p className="font-mono text-[10px] sm:text-[11px] tracking-[0.18em] text-[#94a3b8] uppercase mt-1">
+                            <p className="font-mono text-[9px] sm:text-[11px] tracking-[0.14em] sm:tracking-[0.18em] text-[#94a3b8] uppercase mt-1">
                                 SOFTWARE ENGINEER &middot; UI/UX
                             </p>
                         </div>
@@ -111,22 +111,22 @@ export default function ContactFlipCard() {
                         {/* Bottom Row: Valid Thru + Name + Overlapping Cyber Emblem */}
                         <div className="relative z-10 flex items-end justify-between">
                             <div>
-                                <div className="flex items-center gap-2 mb-1">
-                                    <span className="font-mono text-[8px] leading-tight text-[#94a3b8] uppercase tracking-wider">
+                                <div className="flex items-center gap-1.5 sm:gap-2 mb-0.5 sm:mb-1">
+                                    <span className="font-mono text-[7px] sm:text-[8px] leading-tight text-[#94a3b8] uppercase tracking-wider">
                                         VALID<br />THRU
                                     </span>
-                                    <span className="font-mono text-xs sm:text-sm font-bold tracking-widest text-white">
+                                    <span className="font-mono text-[11px] sm:text-sm font-bold tracking-widest text-white">
                                         12 / 27
                                     </span>
                                 </div>
-                                <p className="font-mono text-xs sm:text-sm font-bold tracking-[0.2em] text-white uppercase">
+                                <p className="font-mono text-[11px] sm:text-sm font-bold tracking-[0.16em] sm:tracking-[0.2em] text-white uppercase">
                                     RIYA THAKUR
                                 </p>
                             </div>
 
                             {/* Dual Overlapping Circles (Cyber Red & Blue Theme) */}
                             <svg
-                                className="w-12 h-8 sm:w-14 sm:h-9"
+                                className="w-10 h-7 sm:w-14 sm:h-9"
                                 viewBox="0 0 48 32"
                                 aria-hidden="true"
                             >
@@ -150,29 +150,29 @@ export default function ContactFlipCard() {
                             <div className="card-sstrip">DEV</div>
                         </div>
 
-                        <div className="px-5 sm:px-6 flex flex-col gap-2.5">
+                        <div className="px-4 sm:px-6 flex flex-col gap-2">
                             <div className="flex items-center justify-between gap-2">
-                                <span className="font-mono text-[10px] tracking-[0.18em] text-[#94a3b8] uppercase">
+                                <span className="font-mono text-[9px] sm:text-[10px] tracking-[0.14em] sm:tracking-[0.18em] text-[#94a3b8] uppercase">
                                     CREDENTIAL VERIFIED
                                 </span>
-                                <span className="font-mono text-[10px] tracking-widest text-emerald-400 uppercase">
+                                <span className="font-mono text-[9px] sm:text-[10px] tracking-widest text-emerald-400 uppercase">
                                     ● READY
                                 </span>
                             </div>
 
-                            <div className="flex items-center gap-2.5">
+                            <div className="flex items-center gap-2">
                                 <a
                                     href={RESUME_URL}
                                     target="_blank"
                                     rel="noreferrer"
-                                    className="flex-1 text-center py-2.5 px-4 rounded bg-[#ff2020] hover:bg-white text-[#0a0510] font-mono text-xs sm:text-sm font-bold tracking-widest uppercase transition-all shadow-[0_0_20px_rgba(255,32,32,0.45)]"
+                                    className="flex-1 text-center py-2 sm:py-2.5 px-3 sm:px-4 rounded bg-[#ff2020] hover:bg-white text-[#0a0510] font-mono text-[11px] sm:text-sm font-bold tracking-wider sm:tracking-widest uppercase transition-all shadow-[0_0_20px_rgba(255,32,32,0.45)] whitespace-nowrap"
                                 >
                                     ACCESS RESUME ↗
                                 </a>
                                 <button
                                     type="button"
                                     onClick={handleCopyEmail}
-                                    className={`py-2.5 px-3.5 rounded border font-mono text-xs font-bold tracking-wider uppercase transition-all ${
+                                    className={`py-2 sm:py-2.5 px-3 sm:px-3.5 rounded border font-mono text-[11px] sm:text-xs font-bold tracking-wider uppercase transition-all shrink-0 ${
                                         copied
                                             ? 'border-emerald-400 bg-emerald-400/20 text-emerald-300'
                                             : 'border-[#1e90ff]/60 text-[#1e90ff] hover:bg-[#1e90ff] hover:text-[#0a0510]'
@@ -191,15 +191,15 @@ export default function ContactFlipCard() {
                 <button
                     type="button"
                     onClick={() => setIsFlipped(prev => !prev)}
-                    className="font-mono text-[11px] tracking-[0.2em] text-[#94a3b8] hover:text-white uppercase transition-colors"
+                    className="font-mono text-[10px] sm:text-[11px] tracking-[0.15em] sm:tracking-[0.2em] text-[#94a3b8] hover:text-white uppercase transition-colors text-center"
                 >
                     {isFlipped ? '↻ FLIP TO FRONT' : 'HOVER OR TAP CARD TO ACCESS RESUME ↻'}
                 </button>
 
-                <div className="flex flex-wrap items-center justify-center gap-2.5 font-mono text-xs">
+                <div className="grid grid-cols-2 sm:flex sm:flex-wrap items-center justify-center gap-2 sm:gap-2.5 font-mono text-xs w-full sm:w-auto">
                     <a
                         href={`mailto:${EMAIL}`}
-                        className="px-3.5 py-1.5 rounded-sm border border-white/15 bg-white/[0.03] text-[#cbd5e1] hover:border-[#ff2020] hover:text-[#ff2020] transition-colors"
+                        className="text-center px-3.5 py-2 sm:py-1.5 rounded-sm border border-white/15 bg-white/[0.03] text-[#cbd5e1] hover:border-[#ff2020] hover:text-[#ff2020] transition-colors"
                     >
                         EMAIL
                     </a>
@@ -207,7 +207,7 @@ export default function ContactFlipCard() {
                         href={GITHUB_URL}
                         target="_blank"
                         rel="noreferrer"
-                        className="px-3.5 py-1.5 rounded-sm border border-white/15 bg-white/[0.03] text-[#cbd5e1] hover:border-[#1e90ff] hover:text-[#1e90ff] transition-colors"
+                        className="text-center px-3.5 py-2 sm:py-1.5 rounded-sm border border-white/15 bg-white/[0.03] text-[#cbd5e1] hover:border-[#1e90ff] hover:text-[#1e90ff] transition-colors"
                     >
                         GITHUB ↗
                     </a>
@@ -215,7 +215,7 @@ export default function ContactFlipCard() {
                         href={LINKEDIN_URL}
                         target="_blank"
                         rel="noreferrer"
-                        className="px-3.5 py-1.5 rounded-sm border border-white/15 bg-white/[0.03] text-[#cbd5e1] hover:border-[#1e90ff] hover:text-[#1e90ff] transition-colors"
+                        className="text-center px-3.5 py-2 sm:py-1.5 rounded-sm border border-white/15 bg-white/[0.03] text-[#cbd5e1] hover:border-[#1e90ff] hover:text-[#1e90ff] transition-colors"
                     >
                         LINKEDIN ↗
                     </a>
@@ -223,7 +223,7 @@ export default function ContactFlipCard() {
                         href={RESUME_URL}
                         target="_blank"
                         rel="noreferrer"
-                        className="px-3.5 py-1.5 rounded-sm border border-[#ff2020]/50 bg-[#ff2020]/10 text-[#ff2020] hover:bg-[#ff2020] hover:text-[#0a0510] font-bold transition-colors"
+                        className="text-center px-3.5 py-2 sm:py-1.5 rounded-sm border border-[#ff2020]/50 bg-[#ff2020]/10 text-[#ff2020] hover:bg-[#ff2020] hover:text-[#0a0510] font-bold transition-colors"
                     >
                         RESUME ↗
                     </a>

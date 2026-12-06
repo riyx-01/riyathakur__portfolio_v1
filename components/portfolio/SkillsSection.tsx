@@ -6,24 +6,67 @@ import CyberGrid from './CyberGrid';
 
 const SKILLS_DATA = [
     {
-        title: "[PROGRAMMING.SYS]",
+        title: "[UI_UX_&_DESIGN.SYS]",
         theme: "red",
-        skills: ["Python", "SQL", "JavaScript", "Java", "C", "HTML", "CSS", "R", "MS-Excel"]
+        skills: [
+            "UI/UX Design",
+            "Figma",
+            "Design Systems",
+            "Wireframing",
+            "Prototyping",
+            "User Research",
+            "Visual Hierarchy",
+            "Responsive UI",
+            "Accessibility"
+        ]
     },
     {
-        title: "[INTERFACE.SYS]",
+        title: "[FRONTEND_&_INTERFACE.SYS]",
         theme: "blue",
-        skills: ["React.js", "Next.js", "Flask", "ASP.NET MVC", "Framer Motion", "WordPress", "Shopify", "Power BI", "Figma"]
+        skills: [
+            "React.js",
+            "Next.js",
+            "TypeScript",
+            "JavaScript",
+            "Tailwind CSS",
+            "Three.js",
+            "Framer Motion",
+            "HTML5 / Canvas",
+            "CSS3",
+            "WordPress / Shopify"
+        ]
     },
     {
-        title: "[DATA_DEX]",
+        title: "[PROGRAMMING_&_DATA.DEX]",
         theme: "red",
-        skills: ["TensorFlow", "Keras", "OpenCV", "CNN/ResNet", "Pandas", "NumPy", "Scikit-learn", "Database Systems"]
+        skills: [
+            "Python",
+            "SQL",
+            "Java",
+            "C",
+            "R",
+            "TensorFlow / Keras",
+            "OpenCV",
+            "Pandas / NumPy",
+            "SciPy / Scikit-learn",
+            "Power BI / Excel"
+        ]
     },
     {
-        title: "[UTILITY.EXE]",
+        title: "[BACKEND_&_UTILITY.EXE]",
         theme: "blue",
-        skills: ["Git/GitHub", "Vercel", "Netlify", "CI/CD", "VS Code", "Jupyter", "Agile/REST"]
+        skills: [
+            "Django DRF",
+            "Flask",
+            "ASP.NET MVC",
+            "Database Systems",
+            "Git / GitHub",
+            "Docker",
+            "Vercel / Netlify",
+            "CI/CD",
+            "pytest / Streamlit",
+            "Agile / REST"
+        ]
     }
 ];
 
@@ -61,7 +104,7 @@ export default function SkillsSection() {
                             } opacity-30 group-hover:opacity-100 transition-opacity duration-500`}></div>
                             
                             {/* Card Content */}
-                            <div className="relative h-full bg-[#0a0510]/90 backdrop-blur-xl rounded-lg p-8 border border-white/5 flex flex-col gap-6">
+                            <div className="relative h-full bg-[#0b0614]/95 rounded-lg p-8 border border-white/10 flex flex-col gap-6">
                                 <h3 className={`font-mono text-xl md:text-2xl font-bold ${
                                     module.theme === 'red' ? 'text-[#ff2020]' : 'text-[#1e90ff]'
                                 }`}>

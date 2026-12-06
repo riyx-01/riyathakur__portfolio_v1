@@ -3,38 +3,45 @@
 import React, { useEffect, useRef } from 'react';
 
 export default function TechAuroraBg() {
+    const containerRef = useRef<HTMLDivElement>(null);
     const canvasRef = useRef<HTMLCanvasElement>(null);
 
     useEffect(() => {
+        const container = containerRef.current;
         const canvas = canvasRef.current;
-        if (!canvas) return;
+        if (!container || !canvas) return;
 
-        // Optimization: Particle count dynamically adjusts based on viewport
+        const isMobile = window.innerWidth < 768;
+        const reduced = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false;
+        if (isMobile || reduced) return;
 
         const ctx = canvas.getContext('2d');
         if (!ctx) return;
 
-        let width = canvas.width = canvas.parentElement?.clientWidth || window.innerWidth;
-        let height = canvas.height = canvas.parentElement?.clientHeight || window.innerHeight;
+        let width = (canvas.width = container.clientWidth || window.innerWidth);
+        let height = (canvas.height = container.clientHeight || window.innerHeight);
 
-        const particles: { x: number, y: number, vx: number, vy: number, radius: number, baseAlpha: number }[] = [];
-        const particleCount = Math.floor((width * height) / 30000); // Optimized responsive density
-        const connectionDistance = 150;
+        const particleCount = Math.min(32, Math.floor((width * height) / 36000));
+        const connectionDistance = 140;
+        const distSqMax = connectionDistance * connectionDistance;
 
-        for (let i = 0; i < particleCount; i++) {
-            particles.push({
-                x: Math.random() * width,
-                y: Math.random() * height,
-                vx: (Math.random() - 0.5) * 0.3, // Very slow
-                vy: (Math.random() - 0.5) * 0.3,
-                radius: Math.random() * 1.2 + 0.5,
-                baseAlpha: Math.random() * 0.5 + 0.2
-            });
-        }
+        const particles = Array.from({ length: particleCount }, () => ({
+            x: Math.random() * width,
+            y: Math.random() * height,
+            vx: (Math.random() - 0.5) * 0.3,
+            vy: (Math.random() - 0.5) * 0.3,
+            radius: Math.random() * 1.2 + 0.5,
+            baseAlpha: Math.random() * 0.45 + 0.2,
+        }));
 
-        let animationFrameId: number;
+        let rafId = 0;
+        let isVisible = false;
 
         const animate = () => {
+            if (!isVisible) {
+                rafId = 0;
+                return;
+            }
             ctx.clearRect(0, 0, width, height);
 
             for (let i = 0; i < particles.length; i++) {
@@ -54,10 +61,10 @@ export default function TechAuroraBg() {
                     const p2 = particles[j];
                     const dx = p.x - p2.x;
                     const dy = p.y - p2.y;
-                    const distance = Math.sqrt(dx * dx + dy * dy);
+                    const d2 = dx * dx + dy * dy;
 
-                    if (distance < connectionDistance) {
-                        const opacity = (1 - (distance / connectionDistance)) * 0.15; // Very subtle lines
+                    if (d2 < distSqMax) {
+                        const opacity = (1 - Math.sqrt(d2) / connectionDistance) * 0.14;
                         ctx.beginPath();
                         ctx.strokeStyle = `rgba(100, 150, 255, ${opacity})`;
                         ctx.lineWidth = 0.8;
@@ -67,38 +74,58 @@ export default function TechAuroraBg() {
                     }
                 }
             }
-            animationFrameId = requestAnimationFrame(animate);
+            rafId = requestAnimationFrame(animate);
         };
 
-        animate();
+        const observer = new IntersectionObserver(
+            ([entry]) => {
+                isVisible = entry.isIntersecting;
+                if (isVisible && !rafId) {
+                    rafId = requestAnimationFrame(animate);
+                } else if (!isVisible && rafId) {
+                    cancelAnimationFrame(rafId);
+                    rafId = 0;
+                }
+            },
+            { rootMargin: '150px' }
+        );
+        observer.observe(container);
 
         const handleResize = () => {
-            width = canvas.width = canvas.parentElement?.clientWidth || window.innerWidth;
-            height = canvas.height = canvas.parentElement?.clientHeight || window.innerHeight;
+            if (!container || !canvas) return;
+            width = canvas.width = container.clientWidth || window.innerWidth;
+            height = canvas.height = container.clientHeight || window.innerHeight;
         };
-
         window.addEventListener('resize', handleResize);
 
         return () => {
+            observer.disconnect();
             window.removeEventListener('resize', handleResize);
-            cancelAnimationFrame(animationFrameId);
+            if (rafId) cancelAnimationFrame(rafId);
         };
     }, []);
 
     return (
-        <div className="absolute inset-0 overflow-hidden pointer-events-none z-0" style={{ background: '#0a0510' }}>
-            {/* Ambient Aurora Glows */}
-            <div className="absolute top-[-20%] left-[-10%] w-[60%] h-[60%] rounded-full opacity-20 blur-[60px] md:blur-[100px]" 
-                 style={{ background: 'radial-gradient(circle, rgba(88,28,135,0.8) 0%, rgba(10,5,16,0) 70%)', transform: 'translateZ(0)', willChange: 'transform' }}></div>
-            
-            <div className="absolute bottom-[-20%] right-[-10%] w-[50%] h-[50%] rounded-full opacity-15 blur-[80px] md:blur-[120px]" 
-                 style={{ background: 'radial-gradient(circle, rgba(14,165,233,0.8) 0%, rgba(10,5,16,0) 70%)', transform: 'translateZ(0)', willChange: 'transform' }}></div>
+        <div
+            ref={containerRef}
+            className="absolute inset-0 overflow-hidden pointer-events-none z-0"
+            style={{ background: '#0a0510' }}
+        >
+            {/* Pure Radial Gradient Aurora Layers (Zero CSS Gaussian Blur Overhead) */}
+            <div
+                className="absolute top-[-20%] left-[-10%] w-[65%] h-[65%] rounded-full opacity-25"
+                style={{ background: 'radial-gradient(circle, rgba(88,28,135,0.75) 0%, rgba(10,5,16,0) 70%)' }}
+            />
+            <div
+                className="absolute bottom-[-20%] right-[-10%] w-[55%] h-[55%] rounded-full opacity-20"
+                style={{ background: 'radial-gradient(circle, rgba(14,165,233,0.7) 0%, rgba(10,5,16,0) 70%)' }}
+            />
+            <div
+                className="absolute top-[25%] left-[35%] w-[45%] h-[45%] rounded-full opacity-15"
+                style={{ background: 'radial-gradient(circle, rgba(225,29,72,0.55) 0%, rgba(10,5,16,0) 70%)' }}
+            />
 
-            <div className="absolute top-[30%] left-[40%] w-[40%] h-[40%] rounded-full opacity-10 blur-[50px] md:blur-[90px]" 
-                 style={{ background: 'radial-gradient(circle, rgba(225,29,72,0.6) 0%, rgba(10,5,16,0) 70%)', transform: 'translateZ(0)', willChange: 'transform' }}></div>
-
-            {/* Particle Network Overlay (Disabled on mobile) */}
-            <canvas ref={canvasRef} className="absolute inset-0 w-full h-full" style={{ opacity: 0.8 }} />
+            <canvas ref={canvasRef} className="hidden md:block absolute inset-0 w-full h-full opacity-80" />
         </div>
     );
 }

@@ -14,12 +14,23 @@
     bottom: -50vh;
     left: -50vw;
     background-image: 
-        linear-gradient(rgba(30, 144, 255, 0.4) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(30, 144, 255, 0.4) 1px, transparent 1px);
+        linear-gradient(rgba(30, 144, 255, 0.35) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(30, 144, 255, 0.35) 1px, transparent 1px);
     background-size: 50px 50px;
     transform: rotateX(60deg);
-    animation: grid-move 10s linear infinite;
+    animation: grid-move 12s linear infinite;
     transform-origin: center center;
+    will-change: transform;
+}
+
+.cyber-grid.is-paused {
+    animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .cyber-grid {
+        animation: none;
+    }
 }
 
 .cyber-grid-fade {
@@ -31,9 +42,9 @@
 
 @keyframes grid-move {
     0% {
-        transform: rotateX(60deg) translateY(0);
+        transform: rotateX(60deg) translate3d(0, 0, 0);
     }
     100% {
-        transform: rotateX(60deg) translateY(50px);
+        transform: rotateX(60deg) translate3d(0, 50px, 0);
     }
 }
