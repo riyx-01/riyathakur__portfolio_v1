@@ -43,15 +43,6 @@ export default function ContactFlipCard() {
             <div
                 className={`cyber-flip-card ${isFlipped ? 'is-flipped' : ''}`}
                 onClick={handleCardClick}
-                role="button"
-                tabIndex={0}
-                aria-label="Contact Access Card — hover or tap to flip and access resume"
-                onKeyDown={e => {
-                    if (e.key === 'Enter' || e.key === ' ') {
-                        e.preventDefault();
-                        setIsFlipped(prev => !prev);
-                    }
-                }}
             >
                 <div className="cyber-flip-card-inner">
                     {/* FRONT FACE */}
@@ -150,7 +141,7 @@ export default function ContactFlipCard() {
                             <div className="card-sstrip">DEV</div>
                         </div>
 
-                        <div className="px-4 sm:px-6 flex flex-col gap-2">
+                        <div className="relative z-20 px-4 sm:px-6 flex flex-col gap-2">
                             <div className="flex items-center justify-between gap-2">
                                 <span className="font-mono text-[9px] sm:text-[10px] tracking-[0.14em] sm:tracking-[0.18em] text-[#94a3b8] uppercase">
                                     CREDENTIAL VERIFIED
@@ -164,8 +155,9 @@ export default function ContactFlipCard() {
                                 <a
                                     href={RESUME_URL}
                                     target="_blank"
-                                    rel="noreferrer"
-                                    className="flex-1 text-center py-2 sm:py-2.5 px-3 sm:px-4 rounded bg-[#ff2020] hover:bg-white text-[#0a0510] font-mono text-[11px] sm:text-sm font-bold tracking-wider sm:tracking-widest uppercase transition-all shadow-[0_0_20px_rgba(255,32,32,0.45)] whitespace-nowrap"
+                                    rel="noopener noreferrer"
+                                    onClick={e => e.stopPropagation()}
+                                    className="flex-1 text-center py-2 sm:py-2.5 px-3 sm:px-4 rounded bg-[#ff2020] hover:bg-white text-[#0a0510] font-mono text-[11px] sm:text-sm font-bold tracking-wider sm:tracking-widest uppercase transition-all shadow-[0_0_20px_rgba(255,32,32,0.45)] whitespace-nowrap cursor-pointer"
                                 >
                                     ACCESS RESUME ↗
                                 </a>

@@ -32,10 +32,28 @@
   .cyber-flip-card:hover .cyber-flip-card-inner {
     transform: rotateY(180deg);
   }
+  .cyber-flip-card:hover .cyber-flip-card-front {
+    pointer-events: none;
+    z-index: 1;
+  }
+  .cyber-flip-card:hover .cyber-flip-card-back {
+    pointer-events: auto;
+    z-index: 3;
+  }
 }
 
 .cyber-flip-card.is-flipped .cyber-flip-card-inner {
   transform: rotateY(180deg);
+}
+
+.cyber-flip-card.is-flipped .cyber-flip-card-front {
+  pointer-events: none;
+  z-index: 1;
+}
+
+.cyber-flip-card.is-flipped .cyber-flip-card-back {
+  pointer-events: auto;
+  z-index: 3;
 }
 
 .cyber-flip-card-front,
@@ -57,6 +75,8 @@
 }
 
 .cyber-flip-card-front {
+  z-index: 2;
+  pointer-events: auto;
   background:
     radial-gradient(circle at 85% 15%, rgba(30, 144, 255, 0.18), transparent 45%),
     radial-gradient(circle at 15% 85%, rgba(255, 32, 32, 0.18), transparent 45%),
@@ -90,6 +110,8 @@
 }
 
 .cyber-flip-card-back {
+  z-index: 1;
+  pointer-events: none;
   background:
     radial-gradient(circle at 50% 80%, rgba(255, 32, 32, 0.16), transparent 55%),
     linear-gradient(135deg, #14101e 0%, #090610 100%);
